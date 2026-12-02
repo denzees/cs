@@ -116,6 +116,29 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
 
 @media (max-width:860px){.hero .in,.two,.papers,.ch{grid-template-columns:1fr}.facts,.steps{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}}
 @media (max-width:540px){.hero{padding:40px 0}.board{padding:20px 12px}.bits{gap:4px}.bits button{font-size:1.1rem;padding:10px 0}.ch>li{grid-template-columns:1fr}.num{padding:10px;font-size:1.8rem;text-align:left;padding-left:22px}.steps{grid-template-columns:1fr}.author{grid-template-columns:1fr;padding:24px}}
+.hero{padding:16px 0}
+.hero .in{grid-template-columns:1.7fr 1fr;gap:28px}
+.hero h1{font-size:1.5rem;line-height:1.25;margin:0 0 6px}
+.hero .byline{border:0;padding:0;margin:0 0 10px;line-height:1.5}
+.hero .byline p{display:inline;font-size:.84rem}
+.hero .byline .who{font-size:.92rem;margin-right:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row .wa{padding:6px 14px;font-size:.84rem;border-radius:99px;white-space:nowrap}
+.chs{display:flex;gap:5px}
+.chs a{border:2px solid var(--lamp);border-radius:99px;padding:3px 9px;color:var(--onDeep);text-decoration:none;white-space:nowrap;font:600 .8rem "Work Sans",system-ui,sans-serif}
+.chs a:hover{background:var(--lamp);color:#2a1b00}
+.hero p.intro{font-size:.84rem;margin:8px 0 0}
+.board{padding:10px 14px;border-radius:12px}
+.board h2{font-size:.92rem;margin:0}
+.board p{font-size:.76rem;margin:0 0 6px}
+.bits{gap:4px}
+.bits button{font-size:1rem;padding:4px 0}
+.bits span{font-size:.66rem}
+.read{margin-top:6px;padding-top:4px}
+.read b{font-size:1.15rem}
+.read small{font-size:.72rem}
+@media (max-width:860px){.hero .in{grid-template-columns:1fr;gap:12px}}
+@media (max-width:540px){.hero{padding:12px 0}.hero h1{font-size:1.25rem}.board{padding:10px}.chs{width:100%;gap:4px}.chs a{flex:1;text-align:center;padding:3px 0;font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -133,17 +156,10 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
 <header class="hero" id="top">
  <div class="in">
   <div>
-   <div class="byline">
-    <p class="who">Notes by: Sir. Salman Amin</p>
-    <p class="bio">O &amp; A Level Business and Computer Science educator with over 15 years of teaching experience at Beaconhouse College Programme (BCP).</p>
-    <a class="btn wa" href="https://wa.me/923216992008" target="_blank" rel="noopener">WhatsApp: +92 321 6992008</a>
-   </div>
    <h1>O Level Computer Science 2210: Paper&nbsp;1 notes and practice</h1>
-   <p>Clear notes and practice material for Computer Systems, covering all six Paper 1 chapters with diagrams, interactive tools, flashcards and quick quizzes.</p>
-   <div class="btns">
-    <a class="btn a" href="Ch1.html">Start with Chapter 1</a>
-    <a class="btn b" href="#pattern">See the paper pattern</a>
-   </div>
+   <div class="byline"><p class="who">Notes by: Sir. Salman Amin</p> <p class="bio">O &amp; A Level Business and Computer Science educator with over 15 years of teaching experience at Beaconhouse College Programme (BCP).</p></div>
+   <div class="row"><a class="btn wa" href="https://wa.me/923216992008" target="_blank" rel="noopener">WhatsApp: +92 321 6992008</a><div class="chs" role="navigation" aria-label="Open a chapter"><a href="Ch1.html" title="Chapter 1: Data representation" aria-label="Chapter 1: Data representation">Ch 1</a><a href="Ch2.html" title="Chapter 2: Data transmission" aria-label="Chapter 2: Data transmission">Ch 2</a><a href="Ch3.html" title="Chapter 3: Hardware" aria-label="Chapter 3: Hardware">Ch 3</a><a href="Ch4.html" title="Chapter 4: Software" aria-label="Chapter 4: Software">Ch 4</a><a href="Ch5.html" title="Chapter 5: The internet and its uses" aria-label="Chapter 5: The internet and its uses">Ch 5</a><a href="Ch6.html" title="Chapter 6: Automated and emerging technologies" aria-label="Chapter 6: Automated and emerging technologies">Ch 6</a></div></div>
+   <p class="intro">Computer Systems notes for all six Paper 1 chapters, with diagrams, interactive tools, flashcards and quizzes.</p>
   </div>
   <div class="board">
    <h2>Think in bits</h2>
