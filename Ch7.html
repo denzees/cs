@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Level CS 2210 – P2 Ch 7 Algorithm design and problem solving</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f8;--surf:#fff;--ink:#16252f;--mute:#51636f;--line:#d5dee3;--acc:#0b6e69;--accbg:#dff1ef;--tip:#8a4b08;--tipbg:#fdf0dc;--r:10px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181d;--surf:#18232a;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3b45;--acc:#4fc4bc;--accbg:#173a39;--tip:#f0b96b;--tipbg:#3a2a14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181d;--surf:#18232a;--ink:#e6eef2;--mute:#9db0bb;--line:#2b3b45;--acc:#4fc4bc;--accbg:#173a39;--tip:#f0b96b;--tipbg:#3a2a14;color-scheme:dark}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:10}
+h1,h2,h3,summary,nav,button,th,.sans{font-family:"Work Sans",system-ui,sans-serif}
+header{padding:28px 20px 12px;max-width:1200px;margin:auto}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0}
+header p{color:var(--mute);margin:.3em 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surf);border-bottom:1px solid var(--line);z-index:9;overflow-x:auto;white-space:nowrap;padding:8px 14px}
+nav a{display:inline-block;margin-right:14px;color:var(--acc);text-decoration:none;font-size:.88rem;padding:4px 0}
+main{max-width:1200px;margin:auto;padding:8px 20px 60px}
+section{margin:30px 0}
+h2{font-size:1.4rem;border-bottom:2px solid var(--acc);padding-bottom:4px}
+h3{font-size:1.05rem;margin:1.2em 0 .3em}
+details{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:.98rem}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details[open]{padding-bottom:10px}
+.def{background:var(--accbg);border-left:4px solid var(--acc);padding:8px 14px;border-radius:6px;margin:10px 0}
+.tip{background:var(--tipbg);border-left:4px solid var(--tip);padding:8px 14px;border-radius:6px;margin:10px 0;color:var(--ink)}
+.tip b{color:var(--tip)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0;background:var(--surf)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+svg{max-width:100%;height:auto;display:block;margin:12px auto}
+svg text{font-family:"Work Sans",system-ui,sans-serif;fill:var(--ink);font-size:13px}
+.bx{fill:var(--surf);stroke:var(--acc);stroke-width:1.6}
+.bf{fill:var(--accbg);stroke:var(--acc);stroke-width:1.6}
+.ar{stroke:var(--mute);stroke-width:1.6;fill:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grid div{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:.92rem}
+.grid b{display:block;font-family:"Work Sans",sans-serif;color:var(--acc)}
+button{font-size:.9rem;border:1px solid var(--acc);background:var(--surf);color:var(--acc);border-radius:8px;padding:7px 13px;cursor:pointer}
+button:hover{background:var(--accbg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.fc{min-height:96px;text-align:left;padding:12px;font-size:.92rem;color:var(--ink);border-color:var(--line);background:var(--surf);line-height:1.45}
+.fc.on{background:var(--accbg)}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.calc label{display:inline-block;margin:4px 14px 4px 0;font-size:.9rem}
+.calc input{width:90px;font:inherit;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.q{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:10px 0}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;color:var(--ink);border-color:var(--line)}
+.q button.ok{background:var(--accbg);border-color:var(--acc)}
+.q button.no{border-color:var(--tip);background:var(--tipbg)}
+.q p{margin:.2em 0}.fb{font-size:.9rem;color:var(--mute)}
+.by{font-family:"Work Sans",system-ui,sans-serif;font-weight:600;color:var(--acc);margin:.2em 0}
+footer.by{max-width:1200px;margin:0 auto;padding:16px 20px 40px;border-top:1px solid var(--line)}
+.chh{font-size:1.7rem;border:0;background:var(--accbg);padding:12px 14px;border-radius:var(--r);margin-top:48px}
+.pro{display:grid;grid-template-columns:1fr 1fr}
+.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.calc{margin:10px 0}
+.calc p{margin:.4em 0}
+.calc select{font:inherit;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.topic{background:var(--accbg);border-left:6px solid var(--acc);border-radius:10px;padding:8px 16px;margin:40px 0 10px}
+.topic h2{border:0;margin:0;padding:0}
+.ev{background:var(--tipbg);border-left:4px solid var(--tip);border-radius:6px;padding:8px 14px;margin:12px 0}
+.ev b{color:var(--tip);font-family:"Work Sans",sans-serif}
+.bio{font:400 .9rem/1.5 "Work Sans",system-ui,sans-serif;color:var(--mute);margin:.25em 0 .5em;max-width:46em}
+.wa{margin:.3em 0 .8em}
+.wa a{display:inline-block;background:#25d366;color:#052e14;font:600 .88rem "Work Sans",system-ui,sans-serif;padding:6px 14px;border-radius:99px;text-decoration:none}
+.wa a:hover{filter:brightness(1.08)}
+.wa a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer .bio{font-weight:400;text-align:left}
+.fr{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}.fr span{width:46px;text-align:center;border-radius:6px;padding:6px 0;font:600 .8rem "Work Sans",sans-serif;color:#10181d;border:1px solid var(--line)}
+.blk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}.blk div{border:2px solid var(--acc);border-radius:8px;padding:6px 8px;font-size:.8rem;background:var(--surf)}.blk div.bad{border-color:#c0392b;background:var(--tipbg)}.blk input{width:100%;font:inherit;padding:3px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}
+.cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:.5em 0 .8em}
+.cta .wa{margin:0}
+.homebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--acc);color:var(--surf);border:3px solid var(--surf);box-shadow:0 0 0 3px var(--acc);text-decoration:none;font:700 .76rem/1.1 "Work Sans",system-ui,sans-serif;flex:none;margin:3px}
+.homebtn svg{width:26px;height:26px;margin:0 0 3px;fill:currentColor}
+.chnav{display:flex;gap:10px;flex:1 1 300px;min-width:0}
+.chnav a{max-width:270px;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:72px;border:2px solid var(--acc);border-radius:12px;padding:6px 12px;text-decoration:none;font:600 .86rem/1.3 "Work Sans",system-ui,sans-serif;color:var(--acc);background:var(--surf)}
+.chnav a small{display:block;font-weight:500;font-size:.74rem}
+.chnav .next{text-align:right;background:var(--acc);color:var(--surf)}
+.homebtn:hover,.chnav a:hover{filter:brightness(1.12)}
+.homebtn:focus-visible,.chnav a:focus-visible{outline:3px solid var(--tip);outline-offset:6px}
+main svg{width:100%;max-width:860px}
+header{padding:10px 20px 6px}
+header p{margin:0;line-height:1.4}
+header>p.sans{font-size:.8rem}
+header h1{font-size:1.45rem;margin:1px 0 2px}
+header p.by,header p.bio{display:inline;font-size:.84rem;line-height:1.4}
+header p.by{margin-right:10px}
+header>p:last-child{font-size:.84rem}
+.cta{gap:10px;margin:7px 0 5px}
+.homebtn{width:50px;height:50px;border-width:2px;box-shadow:0 0 0 2px var(--acc);font-size:.64rem;margin:2px}
+.homebtn svg{width:18px;height:18px;margin:0 0 1px}
+.chnav{flex-basis:280px}
+.chnav a{min-height:50px;padding:4px 12px;font-size:.82rem;line-height:1.25;border-radius:10px}
+.chnav a small{font-size:.7rem}
+footer.by{padding:10px 20px 16px}
+footer.by .bio{margin:0 0 2px;font-size:.82rem}
+@media (max-width:540px){header h1{font-size:1.25rem}header p.bio,header>p:last-child,header>p.sans{font-size:.74rem}.chnav a{padding:4px 8px}}
+.cta{flex-wrap:nowrap;gap:8px}
+.cta .wa a{white-space:nowrap}
+.chnav{flex:0 0 auto;gap:8px}
+.chnav a{flex:0 0 auto;flex-direction:row;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;text-align:center;white-space:nowrap;font-size:.82rem}
+@media (max-width:540px){.cta{gap:5px}.cta .wa a{font-size:.68rem;padding:6px 8px}.homebtn{width:42px;height:42px;font-size:.55rem}.homebtn svg{width:15px;height:15px}.chnav{gap:5px}.chnav a{padding:0 8px;font-size:.7rem;min-height:32px}}
+header{line-height:1.35}
+@media (max-width:389px){.cta{gap:3px}.cta .wa a{font-size:.62rem;padding:6px 5px}.homebtn{width:38px;height:38px}.chnav{gap:3px}.chnav a{padding:0 6px;font-size:.66rem}}
+@media (max-width:339px){.cta{flex-wrap:wrap}}
+pre.code{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;overflow-x:auto;font:.85rem/1.5 ui-monospace,Consolas,monospace;margin:10px 0;white-space:pre}
+.lst{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}.lst span{min-width:44px;text-align:center;padding:6px 4px;border:1px solid var(--line);border-radius:6px;font:600 .9rem ui-monospace,Consolas,monospace;background:var(--surf)}
+.lst span.c{background:var(--tipbg);border-color:var(--tip)}.lst span.s{background:var(--accbg);border-color:var(--acc)}.lst span.d{opacity:.55}
+td.ch{background:var(--tipbg);font-weight:700}
+</style>
+</head>
+<body>
+<header id="top"><p class="sans">Cambridge O Level Computer Science 2210 · Paper 2 Algorithms, Programming and Logic · Section 7</p>
+<h1>Chapter 7: Algorithm design and problem solving</h1><p class="by">Notes by: Sir. Salman Amin</p><p class="bio">O &amp; A Level Business and Computer Science educator with over 15 years of teaching experience at Beaconhouse College Programme (BCP).</p><div class="cta"><div class="wa"><a href="https://wa.me/923216992008" target="_blank" rel="noopener" aria-label="Chat with Sir Salman Amin on WhatsApp">WhatsApp: +92 321 6992008</a></div><a class="homebtn" href="index.html" aria-label="Go to the main page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</a><div class="chnav" role="navigation" aria-label="Previous and next chapter"><a class="prev" href="Ch6.html" title="6. Automated and emerging technologies" aria-label="Previous chapter: 6. Automated and emerging technologies">&#8592; Ch 6</a></div></div>
+<p>Nine numbered topics, from the program development life cycle to writing and amending algorithms. Every algorithm has a tool you can run, plus a pseudocode cheat-sheet, glossary and exam-style questions with answers.</p></header>
+<nav aria-label="Topics"><a href="#t7_1">7.1 Life cycle</a><a href="#t7_2">7.2 Design tools</a><a href="#t7_3">7.3 Purpose</a><a href="#t7_4">7.4 Standard methods</a><a href="#t7_5">7.5 Validation</a><a href="#t7_6">7.6 Test data</a><a href="#t7_7">7.7 Trace tables</a><a href="#t7_8">7.8 Errors</a><a href="#t7_9">7.9 Writing</a><a href="#cheat">Cheat-sheet</a><a href="#rev">Revise</a></nav><main><section><h2>Chapter checklist</h2><div class="kt chk"><b>Can you…</b><label><input type="checkbox"> Describe the four stages of the program development life cycle</label><label><input type="checkbox"> Decompose a problem into inputs, processes, outputs and storage and draw a structure diagram</label><label><input type="checkbox"> Read and draw flowcharts with the correct symbols; write pseudocode (IF, CASE, FOR, WHILE, REPEAT)</label><label><input type="checkbox"> Write totalling, counting, max/min/average, linear search and bubble sort</label><label><input type="checkbox"> Choose and write validation checks and explain verification</label><label><input type="checkbox"> Choose normal, abnormal, extreme and boundary test data</label><label><input type="checkbox"> Complete a trace table, state the purpose of an algorithm and find and fix errors</label></div></section><div class="topic" id="t7_1"><h2>7.1 The program development life cycle</h2></div><svg viewBox="0 0 600 150" role="img" aria-label="Program development life cycle: analysis, design, coding and iterative testing, testing"><g><rect class="bx" x="5" y="45" width="130" height="60" rx="8"/><text x="70.0" y="80.0" text-anchor="middle">Analysis</text><rect class="bx" x="160" y="45" width="130" height="60" rx="8"/><text x="225.0" y="80.0" text-anchor="middle">Design</text><rect class="bx" x="315" y="45" width="130" height="60" rx="8"/><text x="380.0" y="80.0" text-anchor="middle">Coding + iterative testing</text><rect class="bx" x="470" y="45" width="125" height="60" rx="8"/><text x="532.5" y="80.0" text-anchor="middle">Testing</text></g><path class="ar" d="M135 75h25M290 75h25M445 75h25"/><path class="ar" d="M530 105v30H70v-30"/><text x="190" y="128" font-size="11">repeat if the program does not meet the specification</text></svg><div class="wrap"><table><tr><th>Stage</th><th>What happens</th><th>Tools</th></tr><tr><td>7.1.1 Analysis</td><td>Define the problem clearly: the <b>requirements specification</b>. Uses <b>abstraction</b> (keep key elements, discard unnecessary detail, like a map for the chosen transport) and <b>decomposition</b> (break into smaller parts)</td><td>Abstraction, decomposition</td></tr><tr><td>7.1.2 Design</td><td>Show how the program will be developed: what tasks, how each is done, how tasks work together</td><td>Structure diagrams, flowcharts, pseudocode</td></tr><tr><td>7.1.3 Coding and iterative testing</td><td>Write each module in a programming language; <b>iterative testing</b> = test the module, amend the code, repeat until it works</td><td>IDE, translator</td></tr><tr><td>7.1.4 Testing</td><td>Run the whole program many times with different test data to show all parts work together as designed</td><td>Test plan, test data</td></tr></table></div><div class="topic" id="t7_2"><h2>7.2 Computer systems, sub-systems and decomposition</h2></div><p>A <b>computer system</b> is made of <b>software, data, hardware, communications and people</b>. Each can be divided into sub-systems and sub-divided until each sub-system does a single action. <b>Top-down design</b> breaks a system down step by step (<b>stepwise refinement</b>), so several programmers can work on different sub-systems at the same time, reducing development and testing time.</p><div class="wrap"><table><tr><th>Component</th><th>Meaning</th><th>Alarm app example</th></tr><tr><td>Inputs</td><td>Data entered while the system is active</td><td>Alarm time, remove alarm, switch off, snooze</td></tr><tr><td>Processes</td><td>Tasks done on the data</td><td>Check if current time = alarm time; store/remove alarms; manage snooze</td></tr><tr><td>Outputs</td><td>Information displayed or printed</td><td>Sound or tune</td></tr><tr><td>Storage</td><td>Data kept in files for the future</td><td>Alarm times set</td></tr></table></div><h3>Structure diagram (top-down design)</h3><svg viewBox="0 0 600 200" role="img" aria-label="Structure diagram of an alarm app"><g><rect class="bx" x="240" y="5" width="120" height="36" rx="8"/><text x="300.0" y="28.0" text-anchor="middle">Alarm app</text><rect class="bx" x="20" y="75" width="140" height="36" rx="8"/><text x="90.0" y="98.0" text-anchor="middle">Set alarm</text><rect class="bx" x="230" y="75" width="140" height="36" rx="8"/><text x="300.0" y="98.0" text-anchor="middle">Check alarm time</text><rect class="bx" x="440" y="75" width="140" height="36" rx="8"/><text x="510.0" y="98.0" text-anchor="middle">Sound alarm</text><rect class="bf" x="5" y="150" width="100" height="36" rx="8"/><text x="55.0" y="173.0" text-anchor="middle">Get time</text><rect class="bf" x="115" y="150" width="100" height="36" rx="8"/><text x="165.0" y="173.0" text-anchor="middle">Store time</text><rect class="bf" x="225" y="150" width="100" height="36" rx="8"/><text x="275.0" y="173.0" text-anchor="middle">Get clock</text><rect class="bf" x="335" y="150" width="100" height="36" rx="8"/><text x="385.0" y="173.0" text-anchor="middle">Compare</text><rect class="bf" x="445" y="150" width="140" height="36" rx="8"/><text x="515.0" y="173.0" text-anchor="middle">Play tune</text></g><path class="ar" d="M300 41v17M90 58h420M90 58v17M300 58v17M510 58v17M90 111v18M55 129h110M55 129v21M165 129v21M300 111v18M275 129h110M275 129v21M385 129v21M510 111v39"/></svg><h3>Flowcharts</h3><p>A flowchart shows the steps and their order (the algorithm). Use the standard symbols; a decision always has <b>two labelled exits</b> (yes/no).</p><svg viewBox="0 0 620 130" role="img" aria-label="Flowchart symbols"><rect class="bf" x="10" y="15" width="100" height="36" rx="18"/><text x="60" y="38" text-anchor="middle">START / STOP</text><text x="60" y="75" text-anchor="middle" font-size="11">terminator</text><rect class="bx" x="140" y="15" width="100" height="36"/><text x="190" y="38" text-anchor="middle">A ← A + 1</text><text x="190" y="75" text-anchor="middle" font-size="11">process</text><polygon class="bx" points="280,51 480,51 460,15 300,15" style="display:none"/><polygon class="bx" points="285,51 265,15 365,15 385,51"/><text x="325" y="38" text-anchor="middle">INPUT X</text><text x="325" y="75" text-anchor="middle" font-size="11">input / output</text><polygon class="bx" points="470,33 520,10 570,33 520,56"/><text x="520" y="37" text-anchor="middle" font-size="11">X &gt; B?</text><text x="520" y="75" text-anchor="middle" font-size="11">decision (yes/no)</text><text x="10" y="110" font-size="11">Arrows show the direction of flow; a rectangle with side bars means a process defined elsewhere (subroutine).</text></svg><p><b>Example (concert tickets):</b> $20 each; 10 tickets gives 10% off, 20 tickets 20% off; 1 to 25 tickets per transaction.</p><svg viewBox="0 0 520 330" role="img" aria-label="Flowchart for ticket cost"><g><rect class="bf" x="190" y="2" width="140" height="28" rx="8"/><text x="260.0" y="21.0" text-anchor="middle">START</text><rect class="bx" x="150" y="38" width="220" height="28" rx="8"/><text x="260.0" y="57.0" text-anchor="middle">OUTPUT "How many tickets?"</text><rect class="bx" x="190" y="74" width="140" height="28" rx="8"/><text x="260.0" y="93.0" text-anchor="middle">INPUT N</text><polygon class="bx" points="260,108 380,134 260,160 140,134"/><text x="260" y="138" text-anchor="middle" font-size="11">N ≥ 1 AND N &lt; 26?</text><rect class="bx" x="190" y="170" width="140" height="26" rx="8"/><text x="260.0" y="188.0" text-anchor="middle">N &lt; 10 ? → D ← 0</text><rect class="bx" x="190" y="202" width="140" height="26" rx="8"/><text x="260.0" y="220.0" text-anchor="middle">N &lt; 20 ? → D ← 0.1</text><rect class="bx" x="190" y="234" width="140" height="26" rx="8"/><text x="260.0" y="252.0" text-anchor="middle">else D ← 0.2</text><rect class="bx" x="150" y="268" width="220" height="26" rx="8"/><text x="260.0" y="286.0" text-anchor="middle">Cost ← N * 20 * (1 − D)</text><rect class="bf" x="150" y="300" width="220" height="26" rx="8"/><text x="260.0" y="318.0" text-anchor="middle">OUTPUT Cost, then STOP</text></g><path class="ar" d="M260 30v8M260 66v8M260 102v6M260 160v10M260 196v6M260 228v6M260 260v8M260 294v6M380 134h60v-60h-110"/><text x="268" y="170" font-size="11">yes</text><text x="395" y="128" font-size="11">no: ask again</text></svg><h3>Pseudocode</h3><p>Pseudocode is a step-by-step English-like description of an algorithm, without strict syntax. Conventions in the syllabus: <b>keywords in CAPITALS</b>; names of data items and subroutines start with a <b>capital letter</b>; selected/repeated statements are <b>indented by two spaces</b>; assignment uses <b>←</b>.</p><div class="wrap"><table><tr><th>Operators</th><th>Symbols</th></tr><tr><td>Arithmetic</td><td>+  −  *  /  ^ (power)  ( ) grouping; DIV (whole-number part); MOD (remainder)</td></tr><tr><td>Comparison</td><td>>  <  =  >=  <=  <></td></tr><tr><td>Logical</td><td>AND (both), OR (either), NOT</td></tr></table></div><pre class="code">Cost ← 10
+Price ← Cost * 2        // 20
+Tax ← Price * 0.12      // 2.4
+SellingPrice ← Price + Tax   // 22.4
+Message ← &quot;Hello &quot; + Name</pre><h4>Selection</h4><pre class="code">IF Age &lt; 18
+  THEN
+    OUTPUT &quot;Child&quot;
+  ELSE
+    OUTPUT &quot;Adult&quot;
+ENDIF
+
+CASE OF Choice
+  1 : Answer ← Num1 + Num2
+  2 : Answer ← Num1 - Num2
+  OTHERWISE OUTPUT &quot;Please enter a valid choice&quot;
+ENDCASE</pre><p><b>Nested IF:</b> a second IF inside the ELSE of the first, e.g. first reject marks outside 0–100, then test pass/fail (pass if above 49).</p><h4>Iteration (the three loops)</h4><div class="wrap"><table><tr><th>Loop</th><th>Use</th><th>Test position</th></tr><tr><td>FOR … TO … NEXT</td><td>Known number of repeats; counter handled automatically</td><td>Counter reaches the end value</td></tr><tr><td>REPEAT … UNTIL</td><td>Unknown repeats; <b>always runs at least once</b></td><td>Post-condition: at the end</td></tr><tr><td>WHILE … DO … ENDWHILE</td><td>Unknown repeats; <b>may never run</b></td><td>Pre-condition: at the start</td></tr></table></div><pre class="code">FOR Counter ← 1 TO 10
+  OUTPUT &quot;*&quot;
+NEXT Counter
+
+Counter ← 0
+REPEAT
+  OUTPUT &quot;*&quot;
+  Counter ← Counter + 1
+UNTIL Counter &gt; 9
+
+Counter ← 0
+WHILE Counter &lt; 10 DO
+  OUTPUT &quot;*&quot;
+  Counter ← Counter + 1
+ENDWHILE</pre><div class="tip"><b>Common mistakes:</b> forgetting to initialise a counter or total; writing UNTIL Counter &gt; 10 and getting 11 repeats; using = instead of ← for assignment; indenting nothing; using WHILE when the loop must run at least once.</div><div class="topic" id="t7_3"><h2>7.3 Explaining the purpose of an algorithm</h2></div><p>To find out what an algorithm does: (1) read the <b>inputs</b> and <b>outputs</b>; (2) look for standard methods (totalling, counting, max/min, search, sort); (3) <b>dry-run it with a trace table</b> and simple test data; (4) state its purpose in one sentence (e.g. “finds the largest and smallest of ten numbers”). Meaningful identifiers and comments make the purpose clear; single-letter variables (A, B, C, X) in exam questions mean you must work it out by tracing.</p><div class="topic" id="t7_4"><h2>7.4 Standard methods of solution</h2></div><h3>7.4.1 Totalling · 7.4.2 Counting · 7.4.3 Maximum, minimum, average</h3><pre class="code">Total ← 0                          // initialise to zero
+FOR Counter ← 1 TO ClassSize
+  Total ← Total + StudentMark[Counter]
+NEXT Counter
+Average ← Total / ClassSize          // after the loop
+
+PassCount ← 0
+FOR Counter ← 1 TO ClassSize
+  IF StudentMark[Counter] &gt; 50
+    THEN PassCount ← PassCount + 1
+  ENDIF
+NEXT Counter
+
+MaximumMark ← StudentMark[1]         // best: set to the first item
+MinimumMark ← StudentMark[1]
+FOR Counter ← 2 TO ClassSize
+  IF StudentMark[Counter] &gt; MaximumMark THEN MaximumMark ← StudentMark[Counter] ENDIF
+  IF StudentMark[Counter] &lt; MinimumMark THEN MinimumMark ← StudentMark[Counter] ENDIF
+NEXT Counter</pre><div class="calc sans"><b>Standard methods tool</b> — enter marks (comma-separated)<br><input id="sm1" type="text" style="width:96%" value="45, 78, 52, 91, 30, 66, 49, 58"><pre class="mono" id="smo" aria-live="polite" style="white-space:pre-wrap;margin:8px 0 0"></pre></div><h3>7.4.4 Linear search</h3><p>Inspect each item in turn until the value is found or the end of the list is reached. A <b>flag</b> (<code>Found</code>) records success.</p><pre class="code">Found ← FALSE
+Counter ← 1
+REPEAT
+  IF Name = StudentName[Counter]
+    THEN Found ← TRUE
+    ELSE Counter ← Counter + 1
+  ENDIF
+UNTIL Found OR Counter &gt; ClassSize
+IF Found
+  THEN OUTPUT Name, &quot; found at position &quot;, Counter
+  ELSE OUTPUT Name, &quot; not found.&quot;
+ENDIF</pre><div class="calc sans"><b>Linear search stepper</b><br><label>List <input id="ls1" type="text" style="width:280px" value="Ali, Sara, Omar, Ayesha, Zain, Hina"></label><label>Search for <input id="ls2" type="text" value="Zain" style="width:110px"></label> <button id="ls3">Step</button> <button id="ls4">Reset</button><div class="lst" id="lsl"></div><p class="mono" id="lso" aria-live="polite"></p></div><h3>7.4.5 Bubble sort</h3><p>Compare each element with the next and <b>swap</b> if out of order. After each pass the largest item is in its final place, so <code>Last</code> decreases. Stop when a pass makes no swaps (<code>Swap</code> stays FALSE) or only one element is left.</p><pre class="code">First ← 1
+Last ← 10
+REPEAT
+  Swap ← FALSE
+  FOR Index ← First TO Last - 1
+    IF Temperature[Index] &gt; Temperature[Index + 1]
+      THEN
+        Temp ← Temperature[Index]
+        Temperature[Index] ← Temperature[Index + 1]
+        Temperature[Index + 1] ← Temp
+        Swap ← TRUE
+    ENDIF
+  NEXT Index
+  Last ← Last - 1
+UNTIL (NOT Swap) OR Last = 1</pre><div class="calc sans"><b>Bubble sort stepper</b> (ascending)<br><label>List <input id="bs1" type="text" style="width:280px" value="35, 31, 32, 36, 39, 37, 42, 38"></label> <button id="bs2">Step</button> <button id="bs3">Run to end</button> <button id="bs4">Reset</button><div class="lst" id="bsl"></div><p class="mono" id="bso" aria-live="polite" style="white-space:pre-wrap"></p></div><div class="tip"><b>Common mistakes:</b> forgetting to reduce Last after each pass; swapping without a temporary variable (the value is lost); initialising Max to 0 or Min to 100 and then entering values outside that range; counting from 0 when arrays start at 1.</div><div class="topic" id="t7_5"><h2>7.5 Validation and verification</h2></div><div class="wrap"><table><tr><th></th><th>Validation</th><th>Verification</th></tr><tr><td>Purpose</td><td>Checks data is <b>reasonable/acceptable</b> before it is accepted</td><td>Checks data has been <b>copied accurately</b> (entered or transferred) with no change</td></tr><tr><td>Done by</td><td>Computer program (automatic)</td><td>Double entry, visual check; parity/checksum for transfers</td></tr><tr><td>Result</td><td>Rejected data → error message and another attempt</td><td>Differences → data re-entered</td></tr><tr><td>Guarantees</td><td>Not that data is correct, only that it is sensible</td><td>Not that data is sensible, only that it matches the source</td></tr></table></div><h3>7.5.1 Validation checks</h3><div class="wrap"><table><tr><th>Check</th><th>What it does</th><th>Example</th></tr><tr><td>Range</td><td>Number between upper and lower limits</td><td>Mark 0–100</td></tr><tr><td>Length</td><td>Exact or reasonable number of characters</td><td>Password exactly 8; family name 2–30</td></tr><tr><td>Type</td><td>Data is the right data type</td><td>Brothers must be an integer (whole number)</td></tr><tr><td>Presence</td><td>Something has been entered</td><td>Email not blank</td></tr><tr><td>Format</td><td>Matches a pre-defined pattern</td><td>CUB9999: letters CUB then four digits</td></tr><tr><td>Check digit</td><td>Last digit calculated from others; catches wrong digit, transposition, omitted/extra digit, phonetic errors</td><td>ISBN-13, modulo-11, barcodes</td></tr></table></div><pre class="code">REPEAT
+  INPUT StudentMark
+  IF StudentMark &lt; 0 OR StudentMark &gt; 100
+    THEN OUTPUT &quot;The mark should be in the range 0 to 100, please re-enter&quot;
+  ENDIF
+UNTIL StudentMark &gt;= 0 AND StudentMark &lt;= 100</pre><div class="calc sans"><b>Validation tester</b><br><label>Check <select id="va1"><option value="range">Range: mark 0–100</option><option value="len8">Length: password exactly 8</option><option value="name">Length: name 2–30</option><option value="int">Type: whole number</option><option value="pres">Presence: not blank</option><option value="fmt">Format: CUB9999</option><option value="isbn">Check digit: ISBN-13</option></select></label> <label>Input <input id="va2" type="text" value="105" style="width:170px"></label><pre class="mono" id="vao" aria-live="polite" style="white-space:pre-wrap;margin:8px 0 0"></pre></div><div class="wrap"><table><tr><th>Verification method</th><th>How</th></tr><tr><td>Double entry</td><td>Data entered twice (sometimes by different people); the computer compares; differences cause an error message</td></tr><tr><td>Screen / visual check</td><td>Data shown on screen; the user confirms it is correct, comparing with the source document</td></tr></table></div><div class="ev"><b>Exam tip:</b> validation and verification are different: a phone number can be valid (right length, all digits) yet wrong; verification checks it is the number on the form. Always say “the data is checked by the program” (validation) or “checked against the source” (verification).</div><div class="topic" id="t7_6"><h2>7.6 Test data</h2></div><p>Test each sub-system, then the whole system, with data chosen so that you know the <b>expected result</b>. For a percentage mark entered as a whole number (0–100):</p><div class="wrap"><table><tr><th>Type</th><th>Meaning</th><th>Example (mark 0–100)</th><th>Expected result</th></tr><tr><td>Normal</td><td>Data the program should normally handle</td><td>50, 63, 85</td><td>Accepted</td></tr><tr><td>Abnormal (erroneous)</td><td>Data that must be rejected</td><td>−12, “eleven”, 150, blank</td><td>Rejected with message</td></tr><tr><td>Extreme</td><td>Largest and smallest valid values</td><td>0 and 100</td><td>Accepted</td></tr><tr><td>Boundary</td><td>Pair at each limit: one accepted, one rejected</td><td>−1 / 0 and 100 / 101</td><td>Rejected / accepted</td></tr></table></div><div class="calc sans"><b>Test data generator</b> (whole-number range)<br><label>Lowest valid <input id="td1" type="number" value="0" style="width:80px"></label><label>Highest valid <input id="td2" type="number" value="100" style="width:80px"></label><pre class="mono" id="tdo" aria-live="polite" style="white-space:pre-wrap;margin:8px 0 0"></pre></div><div class="tip"><b>Common mistakes:</b> giving only normal data; forgetting that boundary data needs <i>two</i> values at each limit; listing the expected result as “works” instead of accepted/rejected.</div><div class="topic" id="t7_7"><h2>7.7 Trace tables to document dry runs</h2></div><p>A <b>dry run</b> works through an algorithm by hand, recording each variable every time it changes in a <b>trace table</b> (one column per variable plus an OUTPUT column). The book’s example uses A (counter), B (largest), C (smallest) and X (input).</p><pre class="code">A ← 0
+B ← 0
+C ← 100
+REPEAT
+  INPUT X
+  IF X &gt; B THEN B ← X ENDIF
+  IF X &lt; C THEN C ← X ENDIF
+  A ← A + 1
+UNTIL A = 10
+OUTPUT B, C</pre><div class="calc sans"><b>Trace-table generator</b> — enter the 10 test values<br><input id="tt1" type="text" style="width:96%" value="9, 7, 3, 12, 6, 4, 15, 2, 8, 5"><br><label>Algorithm <select id="tt2"><option value="v1">Book’s version (B = 0, C = 100)</option><option value="v2">Fixed version (B and C start as the first value)</option></select></label><div id="tto" class="wrap"></div><p id="ttn" aria-live="polite"></p></div><p><b>Tip:</b> shaded cells show where a value changed. Compare your hand-drawn table with the tool for 400, 800, 190, 170, 300, 110, 600, 150, 130, 900: the book version outputs 900 and 100, which is wrong (the smallest is 110).</p><div class="topic" id="t7_8"><h2>7.8 Identifying errors in algorithms</h2></div><p>Dry-run the algorithm with <b>suitable test data</b> and compare actual with expected output. The book’s highest/lowest algorithm has three weaknesses, each fixed in turn:</p><div class="wrap"><table><tr><th>Version</th><th>Fault</th><th>Fix</th></tr><tr><td>B ← 0, C ← 100</td><td>Fails if all numbers are above 100 (smallest not found) or any is negative</td><td>Use wider limits</td></tr><tr><td>B ← −1 000 000, C ← 1 000 000</td><td>Still fails for values outside these limits</td><td>Not general</td></tr><tr><td>B and C ← the <b>first value input</b></td><td>None: works for any numbers</td><td>Counter A tested against 9 (nine more inputs)</td></tr></table></div><pre class="code">A ← 0
+INPUT X
+B ← X
+C ← X
+REPEAT
+  INPUT X
+  IF X &gt; B THEN B ← X ENDIF
+  IF X &lt; C THEN C ← X ENDIF
+  A ← A + 1
+UNTIL A = 9
+OUTPUT B, C</pre><p><b>Common algorithm errors:</b> wrong initial value; loop runs one time too many/few (off-by-one); wrong comparison operator (&gt; instead of &gt;=); missing ENDIF/NEXT; wrong variable updated; swap without temporary variable; output in the wrong place (inside the loop).</p><div class="topic" id="t7_9"><h2>7.9 Writing and amending algorithms</h2></div><div class="wrap"><table><tr><th>Step</th><th>What to do</th></tr><tr><td>1</td><td>Specify the problem clearly: purpose and tasks</td></tr><tr><td>2</td><td>Break it into sub-problems (decompose); write each as a module</td></tr><tr><td>3</td><td>Identify <b>inputs, processes, outputs, storage</b></td></tr><tr><td>4</td><td>Choose structures: sequence, selection (IF/CASE), iteration (FOR/WHILE/REPEAT) and standard methods</td></tr><tr><td>5</td><td>Write the pseudocode/flowchart with meaningful names and indentation</td></tr><tr><td>6</td><td>Test with normal, abnormal, extreme and boundary data; amend</td></tr></table></div><h4>Worked example: input ten marks, output the total and average</h4><pre class="code">Total ← 0
+FOR Counter ← 1 TO 10
+  OUTPUT &quot;Enter mark &quot;, Counter
+  REPEAT
+    INPUT Mark
+  UNTIL Mark &gt;= 0 AND Mark &lt;= 100      // validation
+  Total ← Total + Mark
+NEXT Counter
+Average ← Total / 10
+OUTPUT &quot;Total = &quot;, Total, &quot; Average = &quot;, Average</pre><section id="cheat"><h2>Pseudocode cheat-sheet</h2><div class="wrap"><table><tr><th>Task</th><th>Pseudocode</th></tr><tr><td>Assignment</td><td>Total ← 0</td></tr><tr><td>Input / output</td><td>INPUT Name · OUTPUT "Hello ", Name</td></tr><tr><td>Selection</td><td>IF … THEN … ELSE … ENDIF · CASE OF … OTHERWISE … ENDCASE</td></tr><tr><td>Count-controlled loop</td><td>FOR i ← 1 TO n … NEXT i</td></tr><tr><td>Post-condition loop (≥ 1 time)</td><td>REPEAT … UNTIL condition</td></tr><tr><td>Pre-condition loop (0 or more)</td><td>WHILE condition DO … ENDWHILE</td></tr><tr><td>Array item</td><td>Mark[3] · FOR i ← 1 TO 10: Mark[i]</td></tr><tr><td>String length</td><td>LENGTH(Password)</td></tr><tr><td>Whole-number division / remainder</td><td>DIV(7, 2) = 3 · MOD(7, 2) = 1</td></tr></table></div><h3>Glossary</h3><div class="wrap"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Algorithm</td><td>Ordered steps to solve a problem</td></tr><tr><td>Abstraction</td><td>Keeping only the relevant details</td></tr><tr><td>Decomposition</td><td>Breaking a problem into smaller parts</td></tr><tr><td>Dry run</td><td>Working through an algorithm by hand</td></tr><tr><td>Trace table</td><td>Table recording variables during a dry run</td></tr><tr><td>Iteration</td><td>Repeating steps using a loop</td></tr><tr><td>Flag</td><td>Variable (often TRUE/FALSE) recording a state</td></tr><tr><td>Validation / verification</td><td>Reasonable data / accurately copied data</td></tr><tr><td>Boundary data</td><td>Values either side of a limit</td></tr><tr><td>Bubble sort</td><td>Compare and swap neighbours until sorted</td></tr></table></div></section><section><h2>Exam-style questions with model answers</h2><details><summary>Show the questions and answers</summary><ol><li><b>Name the four stages of the program development life cycle.</b> [4]<br><span class="ans"><b>Answer:</b> Analysis, design, coding (and iterative testing), testing.</span></li><li><b>Explain the difference between validation and verification.</b> [2]<br><span class="ans"><b>Answer:</b> Validation: the computer checks that data is reasonable (e.g. in range) before accepting it. Verification: checks that the data entered matches the source/has not changed during entry or transfer (e.g. double entry).</span></li><li><b>A program accepts a mark from 1 to 20. Give one example each of normal, abnormal, extreme and boundary data.</b> [4]<br><span class="ans"><b>Answer:</b> Normal 12; abnormal −3 or “ten”; extreme 1 and 20; boundary 0 (rejected) / 1 (accepted) and 20 (accepted) / 21 (rejected).</span></li><li><b>Write pseudocode to input 10 numbers and output how many are greater than 50.</b> [4]<br><span class="ans"><b>Answer:</b> Count ← 0; FOR i ← 1 TO 10; INPUT Num; IF Num > 50 THEN Count ← Count + 1 ENDIF; NEXT i; OUTPUT Count.</span></li><li><b>State the purpose of the algorithm with A, B, C, X using the fixed version.</b> [1]<br><span class="ans"><b>Answer:</b> It inputs ten numbers and outputs the largest (B) and the smallest (C).</span></li><li><b>Describe one pass of a bubble sort on 5, 3, 8, 1.</b> [3]<br><span class="ans"><b>Answer:</b> Compare 5,3 → swap (3,5,8,1); compare 5,8 → no swap; compare 8,1 → swap (3,5,1,8). The largest item (8) is now in place.</span></li></ol></details></section><section id="rev"><h2>Revise Chapter 7</h2><h3>Flashcards (tap to flip)</h3><div class="cards" id="fc"></div><h3>Quick check</h3><div id="quiz"></div></section></main>
+<footer class="by">Notes by: Sir. Salman Amin<div class="bio">O &amp; A Level Business and Computer Science educator with over 15 years of teaching experience at Beaconhouse College Programme (BCP).</div><div class="cta"><div class="wa"><a href="https://wa.me/923216992008" target="_blank" rel="noopener" aria-label="Chat with Sir Salman Amin on WhatsApp">WhatsApp: +92 321 6992008</a></div><a class="homebtn" href="index.html" aria-label="Go to the main page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>Home</a><div class="chnav" role="navigation" aria-label="Previous and next chapter"><a class="prev" href="Ch6.html" title="6. Automated and emerging technologies" aria-label="Previous chapter: 6. Automated and emerging technologies">&#8592; Ch 6</a></div></div></footer>
+<script>(function(){var $=function(i){return document.getElementById(i)};
+function nums(s){return s.split(",").map(function(x){return parseFloat(x)}).filter(function(x){return !isNaN(x)})}
+function sm(){var v=nums($("sm1").value);if(!v.length){$("smo").textContent="Enter some numbers.";return}var t=0,c=0,mx=v[0],mn=v[0];v.forEach(function(x,i){t+=x;if(x>50)c++;if(i>0){if(x>mx)mx=x;if(x<mn)mn=x}});$("smo").textContent="Total = "+t+"\nAverage = Total / "+v.length+" = "+Math.round(t/v.length*100)/100+"\nCount of marks > 50 = "+c+"\nMaximum = "+mx+"   Minimum = "+mn+"  (both started as the first item, "+v[0]+")"}
+$("sm1").addEventListener("input",sm);sm();
+var LS,lc,lf;function lsR(){LS=$("ls1").value.split(",").map(function(x){return x.trim()}).filter(Boolean);lc=1;lf=false;lsS("Press Step to start. Found = FALSE, Counter = 1")}
+function lsS(msg){var d=$("lsl");d.innerHTML="";LS.forEach(function(x,i){var s=document.createElement("span");s.textContent=x;if(i+1===lc&&!lf&&lc<=LS.length)s.className="c";if(lf&&i+1===lc)s.className="s";d.appendChild(s)});$("lso").textContent=msg}
+function lsStep(){if(lf||lc>LS.length){lsS(lf?"Found = TRUE at position "+lc:"Counter > list length: not found");return}var t=$("ls2").value.trim();if(LS[lc-1].toLowerCase()===t.toLowerCase()){lf=true;lsS("Compare "+LS[lc-1]+" = "+t+" → TRUE. Found = TRUE; "+t+" found at position "+lc)}else{var m="Compare "+LS[lc-1]+" with "+t+" → no match; Counter becomes "+(lc+1);lc++;if(lc>LS.length)m+="\nCounter > ClassSize: "+t+" not found.";lsS(m)}}
+$("ls3").addEventListener("click",lsStep);$("ls4").addEventListener("click",lsR);$("ls1").addEventListener("input",lsR);$("ls2").addEventListener("input",lsR);lsR();
+var BS,bi,bl,bsw,bp,bdone,bn;
+function bsR(){BS=nums($("bs1").value);bn=BS.length;bi=0;bl=bn;bsw=false;bp=1;bdone=false;bsShow(-1,"Start: Last = "+bn+", Swap = FALSE. Press Step to compare the first pair.")}
+function bsShow(c,msg,sw){var d=$("bsl");d.innerHTML="";BS.forEach(function(x,i){var s=document.createElement("span");s.textContent=x;if(i>=bl)s.className="s";else if(c>=0&&(i===c||i===c+1))s.className=sw?"s":"c";d.appendChild(s)});$("bso").textContent=msg}
+function bsStep(){if(bdone){return}if(bi>=bl-1){if(!bsw||bl<=2){bdone=true;bsShow(-1,"Pass "+bp+" finished with "+(bsw?"swaps but Last = 1":"no swaps")+" → sorted: "+BS.join(", "));return}bl--;bp++;bi=0;bsw=false;bsShow(-1,"New pass "+bp+": Last = "+bl+" (the end of the list is now in its final place), Swap = FALSE");return}var a=BS[bi],b=BS[bi+1],sw=a>b,m="Pass "+bp+": compare "+a+" and "+b+" → "+(sw?"swap, Swap = TRUE":"no swap");if(sw){BS[bi]=b;BS[bi+1]=a;bsw=true}var c=bi;bi++;bsShow(c,m+"\nList: "+BS.join(", "),sw)}
+$("bs2").addEventListener("click",bsStep);$("bs3").addEventListener("click",function(){var g=0;while(!bdone&&g++<5000)bsStep()});$("bs4").addEventListener("click",bsR);$("bs1").addEventListener("input",bsR);bsR();
+function va(){var k=$("va1").value,v=$("va2").value,o;
+if(k==="range"){var n=Number(v);o=(v.trim()===""||isNaN(n))?"REJECTED: not a number":(n<0||n>100)?"REJECTED: outside the range 0 to 100":"ACCEPTED: within 0 to 100"}
+else if(k==="len8")o=v.length===8?"ACCEPTED: exactly 8 characters":"REJECTED: length is "+v.length+", must be exactly 8";
+else if(k==="name")o=(v.length>=2&&v.length<=30)?"ACCEPTED: length "+v.length+" is between 2 and 30":"REJECTED: length "+v.length+" is not between 2 and 30";
+else if(k==="int")o=/^-?\d+$/.test(v.trim())?"ACCEPTED: whole number":"REJECTED: must be a whole number";
+else if(k==="pres")o=v.trim()===""?"REJECTED: nothing entered (required)":"ACCEPTED: data present";
+else if(k==="fmt")o=/^CUB\d{4}$/.test(v)?"ACCEPTED: matches CUB9999":"REJECTED: must be CUB followed by four digits";
+else{var s=v.replace(/[\s-]/g,"");if(!/^\d{13}$/.test(s))o="REJECTED: ISBN-13 needs 13 digits";else{var t=0;for(var i=0;i<13;i++)t+=(+s[i])*(i%2?3:1);o=t%10===0?"ACCEPTED: check digit correct (total "+t+" is divisible by 10)":"REJECTED: check digit wrong (total "+t+")"}}
+$("vao").textContent=o}
+["va1","va2"].forEach(function(i){$(i).addEventListener("input",va)});va();
+function td(){var lo=parseInt($("td1").value,10),hi=parseInt($("td2").value,10);if(isNaN(lo)||isNaN(hi)||lo>=hi){$("tdo").textContent="Enter a valid range (lowest < highest).";return}var m=Math.round((lo+hi)/2),q=Math.round(lo+(hi-lo)/4);$("tdo").textContent="Normal:    "+q+", "+m+"  → accepted\nExtreme:   "+lo+" and "+hi+"  → accepted\nBoundary:  "+(lo-1)+" (rejected) / "+lo+" (accepted)   and   "+hi+" (accepted) / "+(hi+1)+" (rejected)\nAbnormal:  "+(lo-50)+", "+(hi+50)+", \"abc\", blank, "+(lo+0.5)+" (decimal)  → rejected"}
+["td1","td2"].forEach(function(i){$(i).addEventListener("input",td)});td();
+function tt(){var v=nums($("tt1").value),mode=$("tt2").value;if(v.length!==10){$("ttn").textContent="Enter exactly 10 numbers.";$("tto").innerHTML="";return}var rows=[],A=0,B,C,prev;if(mode==="v1"){A=0;B=0;C=100;rows.push([A,B,C,"",""]);v.forEach(function(x){var r=[ "","","",x,""];var b0=B,c0=C;if(x>B)B=x;if(x<C)C=x;A++;r[0]=A;r[1]=B;r[2]=C;rows.push({r:r,ch:[1,B!==b0,C!==c0,1,0]})})}else{A=0;B=v[0];C=v[0];rows.push({r:[0,B,C,v[0],""],ch:[0,1,1,1,0]});for(var i=1;i<10;i++){var x=v[i],b0=B,c0=C;if(x>B)B=x;if(x<C)C=x;A++;rows.push({r:[A,B,C,x,""],ch:[1,B!==b0,C!==c0,1,0]})}}
+var h="<table class='mono'><tr><th>A</th><th>B</th><th>C</th><th>X</th><th>OUTPUT</th></tr>";rows.forEach(function(r){if(Array.isArray(r)){h+="<tr>"+r.map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>"}else{h+="<tr>"+r.r.map(function(x,i){return "<td"+(r.ch[i]?" class='ch'":"")+">"+x+"</td>"}).join("")+"</tr>"}});h+="<tr><td></td><td></td><td></td><td></td><td class='ch'>"+B+", "+C+"</td></tr></table>";$("tto").innerHTML=h;var tm=Math.min.apply(null,v),tM=Math.max.apply(null,v);$("ttn").textContent="Output: largest "+B+", smallest "+C+(B===tM&&C===tm?"  ✓ correct for this data":"  ✗ WRONG: the true largest is "+tM+" and smallest "+tm+" (the starting values 0 and 100 caused the error)")}
+["tt1","tt2"].forEach(function(i){$(i).addEventListener("input",tt)});tt();
+var F=[["Four PDLC stages", "Analysis, design, coding and iterative testing, testing"], ["Abstraction", "Keeping key elements and discarding unnecessary detail"], ["Decomposition", "Breaking a problem into smaller parts"], ["Inputs, processes, outputs, storage", "The components every decomposed system has"], ["Flowchart symbol: decision", "Diamond with two labelled exits"], ["FOR loop", "Known number of repeats; counter managed automatically"], ["REPEAT … UNTIL", "Runs at least once; test at the end"], ["WHILE … DO", "May never run; test at the start"], ["Totalling", "Add each value to a running total initialised to 0"], ["Linear search flag", "Found ← TRUE/FALSE stops the loop when a match is found"], ["Bubble sort stops when", "No swaps in a pass or only one item left"], ["Validation vs verification", "Is it reasonable? vs Was it copied accurately?"], ["Check digit detects", "Wrong digit, transposition, omitted/extra digit, phonetic error"], ["Normal / abnormal data", "Valid data / data that must be rejected"], ["Extreme vs boundary", "Largest/smallest valid vs pairs either side of a limit"], ["Trace table", "Records each variable’s value during a dry run"], ["Best way to start max/min", "Set both to the first value in the list"]];var fc=$("fc");F.forEach(function(c){var b=document.createElement("button");b.className="fc";b.textContent=c[0];var f=false;b.onclick=function(){f=!f;b.textContent=f?c[1]:c[0];b.classList.toggle("on",f)};fc.appendChild(b)});
+var Q=[["Which loop always executes at least once?", ["FOR", "WHILE", "REPEAT … UNTIL", "CASE"], 2, "Its test is at the end."], ["Which check makes sure a password has exactly 8 characters?", ["Range", "Length", "Presence", "Type"], 1, "A length check."], ["−1 and 0 are boundary data for the lower limit 0. Expected results:", ["Both accepted", "−1 rejected, 0 accepted", "Both rejected", "−1 accepted, 0 rejected"], 1, "One value either side of the boundary."], ["In a linear search the flag Found is used to:", ["Sort the list", "Stop the search when a match is found", "Count items", "Validate input"], 1, "It records success."], ["After one pass of bubble sort on 4, 2, 7, 1 the list is:", ["2, 4, 1, 7", "1, 2, 4, 7", "2, 4, 7, 1", "4, 2, 1, 7"], 0, "Swap 4,2; no swap 4,7; swap 7,1."], ["Which method checks data has been copied correctly?", ["Range check", "Double entry", "Presence check", "Format check"], 1, "Verification."], ["To find the minimum of any list, initialise the minimum to:", ["0", "100", "The first value", "−1"], 2, "Works for every set of numbers."], ["Removing unnecessary detail to focus on the key elements is:", ["Decomposition", "Abstraction", "Iteration", "Verification"], 1, "Abstraction."]];var qz=$("quiz");Q.forEach(function(q,k){var d=document.createElement("div");d.className="q";d.innerHTML="<p><b>"+(k+1)+". "+q[0]+"</b></p>";var fb=document.createElement("p");fb.className="fb";q[1].forEach(function(o,i){var b=document.createElement("button");b.textContent=o;b.onclick=function(){d.querySelectorAll("button").forEach(function(x){x.disabled=true});b.classList.add(i===q[2]?"ok":"no");if(i!==q[2])d.querySelectorAll("button")[q[2]].classList.add("ok");fb.textContent=(i===q[2]?"Correct. ":"Not quite. ")+q[3]};d.appendChild(b)});d.appendChild(fb);qz.appendChild(d)});
+})();</script>
+</body>
+</html>

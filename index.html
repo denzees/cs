@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>O Level Computer Science 2210 Paper 1 Notes and Practice | Sir. Salman Amin</title>
-<meta name="description" content="Free Cambridge O Level Computer Science 2210 Paper 1 (Computer Systems) notes and practice material for all six chapters, by Sir. Salman Amin.">
+<title>O Level Computer Science 2210 Paper 1 and Paper 2 Notes | Sir. Salman Amin</title>
+<meta name="description" content="Free Cambridge O Level Computer Science 2210 notes and practice for Paper 1 (Computer Systems, chapters 1 to 6) and Paper 2 (Algorithms, Programming and Logic, chapters 7 to 10), by Sir. Salman Amin.">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f7f8;--surf:#fff;--ink:#16252f;--mute:#51636f;--line:#d5dee3;--acc:#0b6e69;--accbg:#dff1ef;--tip:#8a4b08;--tipbg:#fdf0dc;
@@ -139,15 +139,30 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
 .read small{font-size:.72rem}
 @media (max-width:860px){.hero .in{grid-template-columns:1fr;gap:12px}}
 @media (max-width:540px){.hero{padding:12px 0}.hero h1{font-size:1.25rem}.board{padding:10px}.chs{width:100%;gap:4px}.chs a{flex:1;text-align:center;padding:3px 0;font-size:.74rem}}
+.pill2{display:inline-block;font:700 .72rem "Work Sans",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--acc);color:var(--surf);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.chs .sep{width:1px;background:rgba(255,255,255,.35);margin:2px 3px}
+.chs{flex-wrap:wrap}
+.chs a.p2{border-color:var(--onDeepMute)}
+.chs a.p2:hover{background:var(--onDeepMute);color:#08262a}
+.ch.p2 .num{background:var(--deep);color:var(--lamp)}
+.aobar .p2x{flex:20;background:var(--accbg);color:var(--ink)}
+.aobar .p2y{flex:60;background:var(--acc);color:var(--surf)}
+.aobar .p2z{flex:20;background:var(--tipbg);color:var(--ink)}
+.divider{margin-top:60px;border-top:3px solid var(--acc)}
+.paper .go{display:inline-block;margin-top:6px;font:600 .88rem "Work Sans",system-ui,sans-serif}
+.paper.on2{border:2px solid var(--tip);background:var(--tipbg)}
+@media (max-width:540px){.chs a{flex:0 0 auto;padding:3px 8px}.chs .sep{display:none}}
 </style>
 </head>
 <body>
 <nav aria-label="Main">
  <div class="in">
-  <a class="brand" href="#top">CS 2210 Paper 1</a>
-  <a href="#chapters">Chapters</a>
+  <a class="brand" href="#top">CS 2210 Paper 1 &amp; 2</a>
+  <a href="#chapters">Paper 1 chapters</a>
+  <a href="#chapters2">Paper 2 chapters</a>
   <a href="#about">About 2210</a>
-  <a href="#pattern">Paper pattern</a>
+  <a href="#pattern">Paper 1 pattern</a>
+  <a href="#pattern2">Paper 2 pattern</a>
   <a href="#study">How to study</a>
   <a href="#contact">Contact</a>
  </div>
@@ -156,10 +171,10 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
 <header class="hero" id="top">
  <div class="in">
   <div>
-   <h1>O Level Computer Science 2210: Paper&nbsp;1 notes and practice</h1>
+   <h1>O Level Computer Science 2210: Paper&nbsp;1 and Paper&nbsp;2 notes and practice</h1>
    <div class="byline"><p class="who">Notes by: Sir. Salman Amin</p> <p class="bio">O &amp; A Level Business and Computer Science educator with over 15 years of teaching experience at Beaconhouse College Programme (BCP).</p></div>
-   <div class="row"><a class="btn wa" href="https://wa.me/923216992008" target="_blank" rel="noopener">WhatsApp: +92 321 6992008</a><div class="chs" role="navigation" aria-label="Open a chapter"><a href="Ch1.html" title="Chapter 1: Data representation" aria-label="Chapter 1: Data representation">Ch 1</a><a href="Ch2.html" title="Chapter 2: Data transmission" aria-label="Chapter 2: Data transmission">Ch 2</a><a href="Ch3.html" title="Chapter 3: Hardware" aria-label="Chapter 3: Hardware">Ch 3</a><a href="Ch4.html" title="Chapter 4: Software" aria-label="Chapter 4: Software">Ch 4</a><a href="Ch5.html" title="Chapter 5: The internet and its uses" aria-label="Chapter 5: The internet and its uses">Ch 5</a><a href="Ch6.html" title="Chapter 6: Automated and emerging technologies" aria-label="Chapter 6: Automated and emerging technologies">Ch 6</a></div></div>
-   <p class="intro">Computer Systems notes for all six Paper 1 chapters, with diagrams, interactive tools, flashcards and quizzes.</p>
+   <div class="row"><a class="btn wa" href="https://wa.me/923216992008" target="_blank" rel="noopener">WhatsApp: +92 321 6992008</a><div class="chs" role="navigation" aria-label="Open a chapter"><a href="Ch1.html" title="Chapter 1: Data representation" aria-label="Chapter 1: Data representation">Ch 1</a><a href="Ch2.html" title="Chapter 2: Data transmission" aria-label="Chapter 2: Data transmission">Ch 2</a><a href="Ch3.html" title="Chapter 3: Hardware" aria-label="Chapter 3: Hardware">Ch 3</a><a href="Ch4.html" title="Chapter 4: Software" aria-label="Chapter 4: Software">Ch 4</a><a href="Ch5.html" title="Chapter 5: The internet and its uses" aria-label="Chapter 5: The internet and its uses">Ch 5</a><a href="Ch6.html" title="Chapter 6: Automated and emerging technologies" aria-label="Chapter 6: Automated and emerging technologies">Ch 6</a><span class="sep" aria-hidden="true"></span><a class="p2" href="Ch7.html" title="Paper 2, Chapter 7: Algorithm design and problem-solving">Ch 7</a><a class="p2" href="Ch8.html" title="Paper 2, Chapter 8: Programming">Ch 8</a><a class="p2" href="Ch9.html" title="Paper 2, Chapter 9: Databases">Ch 9</a><a class="p2" href="Ch10.html" title="Paper 2, Chapter 10: Boolean logic">Ch 10</a></div></div>
+   <p class="intro">Notes for all ten chapters: Paper 1 Computer Systems (Ch 1 to 6) and Paper 2 Algorithms, Programming and Logic (Ch 7 to 10), with diagrams, interactive tools, flashcards and quizzes.</p>
   </div>
   <div class="board">
    <h2>Think in bits</h2>
@@ -177,7 +192,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
 <main>
 <section id="chapters">
  <div class="in">
-  <h2 class="t">Notes and practice, chapter by chapter</h2>
+  <span class="pill2">Paper 1 · Computer Systems</span>
+  <h2 class="t">Paper 1 notes, chapters 1 to 6</h2>
   <p class="lead">Open a whole chapter, jump straight to a topic, or go to its revision section for flashcards and a quick quiz.</p>
   <ol class="ch">
    <li><div class="num" aria-hidden="true">1</div><div class="body">
@@ -226,6 +242,44 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
  </div>
 </section>
 
+<section id="chapters2" class="divider">
+ <div class="in">
+  <span class="pill2" style="background:var(--tip)">Paper 2 · Algorithms, Programming and Logic</span>
+  <h2 class="t">Paper 2 notes, chapters 7 to 10</h2>
+  <p class="lead">The problem-solving and programming paper: designing algorithms, writing pseudocode, using databases and working with logic circuits. Each chapter has worked examples, tools, practice questions with answers, flashcards and a quick quiz.</p>
+  <ol class="ch p2">
+   <li><div class="num" aria-hidden="true">7</div><div class="body">
+    <h3><a href="Ch7.html">Algorithm design and problem-solving</a></h3>
+    <p>The program development life cycle, decomposition, flowcharts and pseudocode, standard methods, validation, test data, trace tables and finding errors.</p>
+    <ul class="topics"><li><a href="Ch7.html#t7_1">Life cycle</a></li><li><a href="Ch7.html#t7_2">Design tools</a></li><li><a href="Ch7.html#t7_4">Standard methods</a></li><li><a href="Ch7.html#t7_5">Validation</a></li><li><a href="Ch7.html#t7_7">Trace tables</a></li><li><a href="Ch7.html#t7_9">Writing algorithms</a></li></ul>
+    <p class="try">Try: standard methods tool, linear search and bubble sort steppers, validation tester, test data and trace-table generators.</p>
+    <div class="open"><a class="btn" href="Ch7.html">Open Chapter 7</a><a class="rv" href="Ch7.html#rev">Revise and quiz</a></div>
+   </div></li>
+   <li><div class="num" aria-hidden="true">8</div><div class="body">
+    <h3><a href="Ch8.html">Programming</a></h3>
+    <p>Variables and data types, selection and loops, procedures and functions, arrays and file handling, written in pseudocode.</p>
+    <ul class="topics"><li><a href="Ch8.html#t8_1">Programming concepts</a></li><li><a href="Ch8.html#t8_1_4">Selection and loops</a></li><li><a href="Ch8.html#t8_1_6">Procedures and functions</a></li><li><a href="Ch8.html#t8_2">Arrays</a></li><li><a href="Ch8.html#t8_3">File handling</a></li></ul>
+    <p class="try">Try: data type finder, sequence tracer, loop explorer, string tool, array explorer, file simulator.</p>
+    <div class="open"><a class="btn" href="Ch8.html">Open Chapter 8</a><a class="rv" href="Ch8.html#rev">Revise and quiz</a></div>
+   </div></li>
+   <li><div class="num" aria-hidden="true">9</div><div class="body">
+    <h3><a href="Ch9.html">Databases</a></h3>
+    <p>Single-table databases, fields and records, data types, primary keys, and SQL queries to select, sort and calculate.</p>
+    <ul class="topics"><li><a href="Ch9.html#t9_1_1">Single-table databases</a></li><li><a href="Ch9.html#t9_1_2">Data types</a></li><li><a href="Ch9.html#t9_1_3">Primary keys</a></li><li><a href="Ch9.html#t9_1_4">SQL</a></li><li><a href="Ch9.html#practice">SQL practice</a></li></ul>
+    <p class="try">Try: validation tester, data type chooser and the SQL practice tool.</p>
+    <div class="open"><a class="btn" href="Ch9.html">Open Chapter 9</a><a class="rv" href="Ch9.html#rev">Revise and quiz</a></div>
+   </div></li>
+   <li><div class="num" aria-hidden="true">10</div><div class="body">
+    <h3><a href="Ch10.html">Boolean logic</a></h3>
+    <p>Logic gate symbols, the six gates, and moving between circuits, expressions, truth tables and problem statements.</p>
+    <ul class="topics"><li><a href="Ch10.html#t10_1">Gate symbols</a></li><li><a href="Ch10.html#t10_2">The six gates</a></li><li><a href="Ch10.html#t10_3">Circuits and expressions</a></li><li><a href="Ch10.html#tools">Tools</a></li><li><a href="Ch10.html#practice">Practice</a></li></ul>
+    <p class="try">Try: gate explorer, truth-table generator, equivalence checker and the wind turbine system.</p>
+    <div class="open"><a class="btn" href="Ch10.html">Open Chapter 10</a><a class="rv" href="Ch10.html#rev">Revise and quiz</a></div>
+   </div></li>
+  </ol>
+ </div>
+</section>
+
 <section id="about">
  <div class="in">
   <h2 class="t">What is Cambridge O Level Computer Science 2210?</h2>
@@ -245,7 +299,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <h3 class="s" style="margin-top:0">Course at a glance</h3>
     <ul>
      <li>Two written papers, each worth 50%</li>
-     <li>Ten topics: 1 to 6 in Paper 1, 7 to 10 in Paper 2</li>
+     <li>Ten topics: 1 to 6 in Paper 1, 7 to 10 in Paper 2 (this website covers both)</li>
      <li>Exam series in June and November</li>
      <li>Grades A* to E</li>
      <li>About 130 guided learning hours</li>
@@ -257,12 +311,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
     <h3>Paper 1: Computer Systems</h3>
     <p>1 hour 45 minutes, 75 marks, 50% of the O Level.</p>
     <p>Data representation, data transmission, hardware, software, the internet and its uses, automated and emerging technologies.</p>
-    <p><b>This website covers Paper 1.</b></p>
+    <p><b>Notes for Paper 1:</b> chapters 1 to 6. <a class="go" href="#chapters">Go to the Paper 1 chapters</a></p>
    </div>
-   <div class="paper">
+   <div class="paper on2">
     <h3>Paper 2: Algorithms, Programming and Logic</h3>
     <p>1 hour 45 minutes, 75 marks, 50% of the O Level.</p>
     <p>Algorithm design and problem-solving, programming, databases and Boolean logic.</p>
+    <p><b>Notes for Paper 2:</b> chapters 7 to 10. <a class="go" href="#chapters2">Go to the Paper 2 chapters</a></p>
    </div>
   </div>
  </div>
@@ -270,6 +325,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
 
 <section id="pattern">
  <div class="in">
+  <span class="pill2">Paper 1</span>
   <h2 class="t">Paper 1 pattern</h2>
   <p class="lead">A written, externally marked paper on Topics 1 to 6. You write your answers on the question paper.</p>
   <div class="facts">
@@ -329,15 +385,95 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0 40px;font
  </div>
 </section>
 
+<section id="pattern2">
+ <div class="in">
+  <span class="pill2" style="background:var(--tip)">Paper 2</span>
+  <h2 class="t">Paper 2 pattern</h2>
+  <p class="lead">A written, externally marked paper on Topics 7 to 10. All questions are compulsory and you write your answers on the question paper.</p>
+  <div class="facts">
+   <div><b>1h 45m</b><span>Time allowed</span></div>
+   <div><b>75</b><span>Total marks</span></div>
+   <div><b>50%</b><span>Of the qualification</span></div>
+   <div><b>None</b><span>Calculators are not allowed</span></div>
+  </div>
+
+  <div class="two">
+   <div>
+    <h3 class="s">Question style</h3>
+    <ul>
+     <li>Short-answer and structured questions on algorithms, programming, databases and logic</li>
+     <li>Most answers are written in <b>pseudocode</b>. Real programming code earns no marks except in the final scenario question</li>
+     <li>Knowledge of programming syntax is not examined: the logic matters more than the syntax</li>
+     <li>Expect trace tables, finding and fixing errors, completing truth tables and writing SQL</li>
+    </ul>
+    <p class="sans" style="font-size:.9rem;color:var(--mute)">With 105 minutes for 75 marks, you have about 1.4 minutes per mark, including checking time.</p>
+   </div>
+   <div>
+    <h3 class="s">Assessment objectives</h3>
+    <div class="aobar" role="img" aria-label="Paper 2 weighting: AO1 20 percent, AO2 60 percent, AO3 20 percent"><span class="p2x">AO1 20%</span><span class="p2y">AO2 60%</span><span class="p2z">AO3 20%</span></div>
+    <ul>
+     <li><b>AO1:</b> show knowledge and understanding</li>
+     <li><b>AO2:</b> apply it to a context, analysing and designing problems</li>
+     <li><b>AO3:</b> evaluate, make reasoned judgements and reach conclusions</li>
+    </ul>
+    <p class="sans" style="font-size:.9rem;color:var(--mute)">Paper 2 is mostly about applying what you know, so practise problems rather than only learning definitions.</p>
+   </div>
+  </div>
+
+  <h3 class="s">The 15-mark scenario question</h3>
+  <div class="papers" style="grid-template-columns:1fr 1fr">
+   <div class="paper on2">
+    <h3>An unseen problem at the end of the paper</h3>
+    <p>The last question is a scenario you have not seen before. It is worth <b>15 of the 75 marks</b> (one fifth of the paper), so plan about <b>30 minutes</b> for it.</p>
+    <p>You may answer it in pseudocode, or in Python, Visual Basic or Java. Other languages earn no marks.</p>
+   </div>
+   <div class="paper">
+    <h3>How to prepare</h3>
+    <ul>
+     <li>Break the problem into inputs, processes and outputs</li>
+     <li>Use loops, selection, arrays and validation in one solution</li>
+     <li>Use meaningful variable names and comment your logic</li>
+     <li>Dry run your answer with a trace table</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 class="s">Command words and what to do in Paper 2</h3>
+  <div class="wrap">
+   <table>
+    <tr><th>Question wording</th><th>What to do in your answer</th></tr>
+    <tr><td>State, Give, Identify</td><td>A short, precise answer, such as a data type, a gate or a test data value</td></tr>
+    <tr><td>Describe, Explain</td><td>Say what the algorithm or code does, or why a step is needed, in clear stages</td></tr>
+    <tr><td>Complete the trace table</td><td>Dry run the algorithm and record every variable change, row by row</td></tr>
+    <tr><td>Complete the truth table</td><td>Write all 2<sup>n</sup> input rows in binary order, then fill each gate output</td></tr>
+    <tr><td>Write, Amend, Complete (an algorithm)</td><td>Write correct pseudocode with the right structure, then check it with test data</td></tr>
+    <tr><td>Identify and correct an error</td><td>Find the line, say what is wrong, and write the corrected line</td></tr>
+    <tr><td>Write an SQL query</td><td>Use SELECT, FROM, WHERE and ORDER BY correctly, with the exact field names</td></tr>
+   </table>
+  </div>
+
+  <div class="tip">
+   <h3>Exam technique</h3>
+   <ul>
+    <li>Use the pseudocode style from the syllabus, with consistent indentation and keywords.</li>
+    <li>Show every row of a trace table, even if a value does not change.</li>
+    <li>Include normal, extreme and erroneous values when you are asked for test data.</li>
+    <li>For a logic expression, write one AND group for each row where X = 1, and join them with OR.</li>
+    <li>Leave time for the 15-mark scenario question: do not spend more than about 75 minutes on the rest.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
 <section id="study">
  <div class="in">
-  <h2 class="t">How to use these notes</h2>
+  <h2 class="t">How to use these notes (Paper 1 and Paper 2)</h2>
   <p class="lead">Work through one chapter at a time, then come back to it a few days later.</p>
   <ol class="steps">
    <li><b>Read</b>Go through one topic and note the key terms in your own words.</li>
    <li><b>Experiment</b>Use the tools and simulators. Predict the result before you check it.</li>
    <li><b>Recall</b>Answer each flashcard before you flip it, then take the quick quiz.</li>
-   <li><b>Practise</b>Attempt Paper 1 past-paper questions under timed conditions and check the mark scheme.</li>
+   <li><b>Practise</b>Attempt Paper 1 and Paper 2 past-paper questions under timed conditions and check the mark scheme.</li>
   </ol>
  </div>
 </section>
